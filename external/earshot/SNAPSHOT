@@ -1,0 +1,8 @@
+earshot snapshot for ridgeline
+
+Source:   https://github.com/stoatworks-labs/earshot
+Commit:   02306da (Host bins: share each bin by overlap; Arena's measured law as default (0.1.1))
+Taken:    2026-12-13, with `git archive 02306da`, unmodified.
+Patches:  none.
+
+Do not edit files here; change earshot upstream and take a new snapshot.
