@@ -102,9 +102,11 @@ point; Colour By Clip takes its own row's colour at the nearest column.
 
 ## Decisions
 
-- **The Over is `SW Ridgeline Ovr`.** The spec's `SW Ridgeline Over` is 17 characters;
+- **The Over is `SW Ridge Over`.** The spec's `SW Ridgeline Over` is 17 characters;
   FFGL's name field holds 16 and is not null-terminated, so a host would read a
-  truncation. The bundle, `Ridgeline Over.bundle`, keeps the longer name.
+  truncation. Allan chose `SW Ridge Over` (2026-12-13) over the first build's
+  `SW Ridgeline Ovr`, after coralline's `SW Coral Over`. The bundle,
+  `Ridgeline Over.bundle`, keeps the longer name.
 - **Smooth is a width, not a rate.** The spec calls it "a per-second attenuation across
   frequency (a Gaussian in octaves)"; there is nothing per second in smoothing a single
   ridge across frequency, so Smooth is the Gaussian's σ in octaves (0 to 1/3; 0.05).

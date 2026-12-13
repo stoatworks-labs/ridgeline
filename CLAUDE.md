@@ -13,9 +13,9 @@ Two registrations from one core:
 | display name | id | type | bundle |
 | --- | --- | --- | --- |
 | `SW Ridgeline` | `RJ01` | source | `Ridgeline.bundle`, `com.stoatworks.ffgl.ridgeline` |
-| `SW Ridgeline Ovr` | `RJ02` | effect | `Ridgeline Over.bundle`, `com.stoatworks.ffgl.ridgeline-over` |
+| `SW Ridge Over` | `RJ02` | effect | `Ridgeline Over.bundle`, `com.stoatworks.ffgl.ridgeline-over` |
 
-The Over's FFGL name is `SW Ridgeline Ovr` because `SW Ridgeline Over` is 17
+The Over's FFGL name is `SW Ridge Over` (as coralline's is `SW Coral Over`) because `SW Ridgeline Over` is 17
 characters and the field holds 16. In the Over a scan line of the clip (Scan Row) can
 be the signal (Signal Clip Row, its default): each slice stores the row's colours and
 luma (`texelFetch`, never filtered) and the ridge's height is the luma. Composite Over /

@@ -9,7 +9,7 @@ links, loads and renders. The measurement checks will not catch it: they only
 exercise the settings they set themselves.
 
 Both registrations are swept: SW Ridgeline on its own defaults with the
-harness's music fed through earshot's feed(), SW Ridgeline Ovr on the
+harness's music fed through earshot's feed(), SW Ridge Over on the
 harness's portrait (its default Signal is the clip's row; the music is fed
 too). Palette and Hue are overridden by Colour By Clip, which is not either
 plugin's default, so they need no entry.
@@ -163,7 +163,7 @@ def sweep_one(harness, over, name, kind, options, use_context, verbose, tmp):
 
 
 def sweep(harness, over, use_context, verbose, tmp, jobs):
-    label = "SW Ridgeline Ovr" if over else "SW Ridgeline"
+    label = "SW Ridge Over" if over else "SW Ridgeline"
     todo = [(n, k, o) for n, k, o in parameters(harness, over) if k not in SKIP_KINDS and n not in NOT_SWEPT]
     dead = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -196,7 +196,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         for over in (False, True):
-            label = "SW Ridgeline Ovr" if over else "SW Ridgeline"
+            label = "SW Ridge Over" if over else "SW Ridgeline"
             a = render(harness, tmp / "base-a.png", over, [], [], args.verbose)
             b = render(harness, tmp / "base-b.png", over, [], [], args.verbose)
             if a != b:

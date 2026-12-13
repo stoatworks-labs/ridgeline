@@ -53,7 +53,7 @@ look ground-gradient         1280x720 8    "Background=Gradient" "Palette=Verdig
 # Glow up.
 look glow                    1280x720 8    "Glow=1" "Palette=Ember" "Colour By=Height"
 
-# SW Ridgeline Ovr, Signal Clip Row (its default): the clip's middle row is
+# SW Ridge Over, Signal Clip Row (its default): the clip's middle row is
 # the signal, one ridge a slice, its luma the height. On the harness's
 # synthetic portrait (made in code, tools/rjtest/parts/pictures.inc), then on
 # 1.5 s of Resolume's own Shop74/NoHopeJustFear_44.mov (1 s in, 20 fps,

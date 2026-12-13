@@ -6,8 +6,9 @@
 
     The spec names it `SW Ridgeline Over`: seventeen characters, one past
     FFGL's sixteen (the name field is char[ 16 ], not null-terminated, so a
-    host would show "SW Ridgeline Ove"). It is `SW Ridgeline Ovr`, sixteen;
-    the bundle keeps the full name, Ridgeline Over.bundle.
+    host would show "SW Ridgeline Ove"). It is `SW Ridge Over`, thirteen, as
+    coralline's Over is `SW Coral Over`; the bundle keeps the full name,
+    Ridgeline Over.bundle.
 */
 namespace
 {
@@ -24,7 +25,7 @@ public:
 static CFFGLPluginInfo PluginInfo(
 	PluginFactory< RidgelineOver >,// Create method
 	"RJ02",                        // Plugin unique ID of maximum length 4
-	"SW Ridgeline Ovr",            // Plugin name
+	"SW Ridge Over",               // Plugin name
 	2,                             // API major version number
 	1,                             // API minor version number
 	0,                             // Plugin major version number

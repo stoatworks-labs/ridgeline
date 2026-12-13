@@ -19,7 +19,7 @@
 > sweep fails if any parameter of either plugin does nothing.
 
 An audio waterfall drawn as a landscape, for Resolume Arena/Avenue, as two FFGL plugins
-from one core: **SW Ridgeline**, a source, and **SW Ridgeline Ovr**, an effect that can
+from one core: **SW Ridgeline**, a source, and **SW Ridge Over**, an effect that can
 read a scan line of the clip as its signal.
 
 ![White ridge lines on black receding into the distance: each line one twentieth of a second of a synthetic drum-and-bass pattern, low frequencies on the left rising in rounded humps, quieter flat stretches on the right](docs/looks/defaults.png)
@@ -56,7 +56,7 @@ the far ones behind it by painter's order**, with no depth test.
 
 ### The Over
 
-**SW Ridgeline Ovr** draws the same terrain over a clip, and the clip can be the
+**SW Ridge Over** draws the same terrain over a clip, and the clip can be the
 signal: with **Signal Clip Row** (its default) each slice reads one row of the clip
 (Scan Row, the middle by default) across the picture, and the ridge's height is the
 row's luma (Rec. 709). Over time the terrain becomes a slit-scan landscape of the clip:
@@ -77,8 +77,8 @@ spectrum, and at the source's settings it piles into a wall
 
 ### Name
 
-The Over registers as **SW Ridgeline Ovr**: `SW Ridgeline Over` is 17 characters and
-FFGL's name field holds 16. The bundle keeps the longer name, `Ridgeline Over.bundle`.
+The Over registers as **SW Ridge Over**: `SW Ridgeline Over` would be 17 characters and
+FFGL's name field holds 16 (coralline's Over is `SW Coral Over` for the same reason). The bundle keeps the longer name, `Ridgeline Over.bundle`.
 
 ## Looks
 

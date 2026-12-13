@@ -186,7 +186,7 @@ export RIDGELINE_NO_DEVICES=1
 check_bundle "$BUILD/Ridgeline.bundle" "Ridgeline" "com.stoatworks.ffgl.ridgeline" RJ01 "SW Ridgeline" source
 # The Over's FFGL name: "SW Ridgeline Over" is 17 characters, one past the
 # field; the bundle keeps the longer name.
-check_bundle "$BUILD/Ridgeline Over.bundle" "Ridgeline Over" "com.stoatworks.ffgl.ridgeline-over" RJ02 "SW Ridgeline Ovr" effect
+check_bundle "$BUILD/Ridgeline Over.bundle" "Ridgeline Over" "com.stoatworks.ffgl.ridgeline-over" RJ02 "SW Ridge Over" effect
 
 #---------------------------------------------------------------------------
 step "Offline (what CI runs)"

@@ -153,7 +153,7 @@ int main( int argc, char** argv )
 		{
 			std::printf( "rjtest -- render Ridgeline offline and measure what its terrain does\n\n"
 			             "  --out PATH        render and write a PNG here (default /tmp/ridgeline.png)\n"
-			             "  --over            the Over (SW Ridgeline Ovr), on the harness's portrait\n"
+			             "  --over            the Over (SW Ridge Over), on the harness's portrait\n"
 			             "  --clip PATH.png   the Over's clip from an 8-bit RGBA or RGB PNG, at its own size\n"
 			             "  --clips DIR       the Over's clip: DIR's PNGs in name order, looped, at --clip-fps (default 25)\n"
 			             "  --size WxH        render size (default 1280x720)\n"
