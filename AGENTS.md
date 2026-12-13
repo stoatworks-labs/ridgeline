@@ -290,11 +290,12 @@ GPU's clock ramps, and a frame this cheap is mostly fixed overhead.
 ## Assumed, not verified
 
 - Resolume's FFT buffer: 64 bins, Linear Mag by default, a sine of 0.5 read as 1/8.
-  That is earshot's measured law (rubens); never checked here against a running Arena.
+  That is earshot's measured law (rubens). In Arena 7.29.0 the four laws give four
+  different terrains, but which one matches Arena's buffer was not measured.
 - A real capture device: only `feed()` was driven. The device menu, Rescan Inputs and
   the microphone permission are rubens' code, untested in this repo.
-- Arena's clock: the host-clock vote (seconds or milliseconds) is eddy's; Arena's ~120
-  fps is covered by the 118 fps runs, not observed.
+- Arena's clock: observed once in Arena 7.29.0 on macOS. Slice and Slice Sync bands were
+  exact at 0.05 s, 0.1 s, 1/4 and 1 Beat at 120 BPM and 1/4 Beat at 60 BPM (README, Status).
 - Windows: never built.
 
 ## Would this hold on another rasteriser, at another raster?

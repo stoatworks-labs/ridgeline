@@ -1,8 +1,8 @@
 # ridgeline
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
-> (Anthropic), directed and reviewed by a human author. It has **never been loaded in
-> Resolume** (Arena or Avenue) and never built on Windows (see [Status](#status)).
+> (Anthropic), directed and reviewed by a human author. It has run once in **Resolume
+> Arena 7.29.0 on macOS**, never in Avenue, and never been built on Windows (see [Status](#status)).
 > Everything below is measured by an offline harness, `rjtest`, that drives the real
 > plugin class through the same `ProcessOpenGL` a host calls, in a headless GL context on
 > a synthetic clock, fed synthesised sound through earshot's `feed()` (no audio device is
@@ -176,8 +176,8 @@ error: if the terrain lies flat, check System Settings â†’ Privacy & Security â†
 
 ## Status
 
-**v0.1.0, 2026-12-13, and honestly early.** Never loaded in Resolume (Arena or Avenue),
-never built on Windows (the workflows are eddy's and have never run: the repo has no
+**v0.1.0, 2026-12-13, and honestly early.** Run once in Resolume Arena 7.29.0 on macOS
+(below); never loaded in Avenue, never built on Windows (the workflows are eddy's and have never run: the repo has no
 remote), never fed a live device or a camera. A host-shaped loader (oxbow) reads both
 plugins' names, ids and types from the universal bundles and renders through them, with
 `RIDGELINE_NO_DEVICES=1`. Everything below was measured on macOS (Apple Silicon,
@@ -204,6 +204,47 @@ renderer; the derivations and every number are in [AGENTS.md](AGENTS.md).
 | `tools/mutate.sh` | 24 one-character mutants, all caught |
 | `tools/sweep.py` | 26 + 30 parameters, all live |
 | `--bench` | the defaults: 1.21 / 1.63 / 2.02 ms a frame at 720p / 1080p / 4K (the Over 1.68 / 1.67 / 2.32); 256 ridges at Detail 512: 1.57 ms at 1080p, 3.75 at 4K; the worst row, Line Width 6 at 4K, 5.07 ms |
+
+### In Resolume Arena 7.29.0, on macOS (2026-12-13)
+
+Both plugins from commit `85298db` (universal bundles, signed ad hoc), driven over Arena's
+REST API in a new composition of their own, read off the composition monitor at 1920x1080:
+
+- **Registration:** SW Ridgeline shows its 32 controls and SW Ridge Over its 36, plus
+  Arena's own (Audio; the Over's Opacity), every default the harness's. Arena's log has no
+  warning or error from either.
+- **Silence:** with nothing playing, the source draws the flat terrain, the same as the
+  harness's silent frame by eye.
+- **Resolume's sound analysis moves it:** with Arena's `Beat 001.wav` playing on another
+  layer and Audio on Composition, ridges rise along the low half of the spectrum. On Audio
+  Local (the source's own clip, which has no sound) it stays flat. FFT Law changes the
+  terrain while it runs: the median skyline moves 30 to 40 px between laws, against 6 px
+  between two runs of the same law.
+- **Freeze:** 0 pixels change over 2 s with the loop playing, source and Over alike.
+- **Slice and Slice Sync, exact:** on a clip that flips black and white every second, the
+  Over's bands repeat every 248 px at Slice 0.05 s, and every 124 px at 0.1 s
+  (expected 124). At 120 BPM, 1/4 Beat gives 99 px (expected 99) and 1 Beat 25 px
+  (expected 25). At 60 BPM, 1/4 Beat gives 50 px (expected 50), and ridges drawn before
+  the tempo change keep their spacing. On the running source, a frame changes 4.7 on
+  average in 0.25 s at Slice 1 s, against 20.0 at 0.05 s.
+- **The Over:**
+  - Mix 0 is the clip exactly: 0 of 2,073,600 pixels differ from the bypassed effect.
+  - Colour By Clip on a red, green and blue card colours each third its own colour, and
+    green (the brightest by luma) stands tallest, then red, then blue.
+  - Scan Row 0.25 on a card whose top half is white raises the terrain 51 px above Scan
+    Row 0.75.
+  - A clip opened with Arena's Resize *Original* reaches the effect unscaled in the
+    middle of the frame, so only that part of the row rises. With *Fit* the whole row
+    rises.
+- **Every control in context:** on a frozen terrain, 21 of the source's controls and 18
+  of the Over's change the picture. Gain, Low, High, Floor, Smooth and Signal change the
+  Over's too on Signal Audio. That leaves the ones the context table names: Slice and
+  Slice Sync (measured above), FFT Law (it acts as sound arrives, measured above) and
+  Channel. Channel needs a stereo device, and none was opened.
+- Arena's preferences and compositions were byte-identical afterwards.
+
+Not tested in Arena: a capture device (Audio Input, Rescan Inputs, Channel) and the
+microphone prompt; Avenue; Windows.
 
 ### Not in 0.1.0
 
