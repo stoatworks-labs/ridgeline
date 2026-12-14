@@ -62,6 +62,13 @@ macOS builds are signed and notarised and open normally. The Windows builds are 
 
 <!-- downloads:end -->
 
+## Video
+
+> **Photosensitivity warning:** at some settings these plugins can flash with the music.
+> Measured frame by frame, nothing in the video goes over three flashes a second.
+
+[![Ridgeline: sound drawn as a landscape of ridges, for Resolume](docs/video-thumb.png)](https://www.youtube.com/watch?v=BIOAfxG-UqQ)
+
 ## The one idea
 
 **A spectrogram drawn as a landscape.** Every slice of time (Slice, 0.05 s by default,
