@@ -24,7 +24,8 @@ Terrain Only, Mix 0 is the clip bit for bit.
 Audio as rubens and marbling: earshot snapshot `02306da` in `external/earshot/`
 (never edited), a device menu by name, Resolume's FFT buffer as the fallback (FFT Law).
 C++17 + GLSL 4.10, CMake MODULE → universal `.bundle` (macOS) + Windows `.dll`. MIT.
-Run in Resolume Arena 7.29.0 on macOS (README, Status); public at
+Run in Resolume Arena 7.29.0 on macOS, and the release's Windows DLLs pass the fleet's
+Arena gate in Arena 7.27.1 (README, Status); public at
 github.com/stoatworks-labs/ridgeline and registered with the fleet.
 
 Read `AGENTS.md` before touching `source/Spectrum.*`, the slicing in
@@ -91,7 +92,8 @@ the terrain shaders, or any check's bound.
   artwork: the stacked-ridge plot is a general plotting style.
 
 ## Not done yet
-- Never in Avenue, never on a live device or camera.
+- Never in Avenue, never on a live device or camera, never on a Windows GPU or with
+  sound on Windows.
 - Stereo split terrains, a lit 3-D surface mesh, MIDI, the browser demo (spec: not in
   0.1.0).
 

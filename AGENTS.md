@@ -297,7 +297,11 @@ GPU's clock ramps, and a frame this cheap is mostly fixed overhead.
 - Arena's clock: observed once in Arena 7.29.0 on macOS. Slice and Slice Sync bands were
   exact at 0.05 s, 0.1 s, 1/4 and 1 Beat at 120 BPM and 1/4 Beat at 60 BPM (README, Status).
 - **Windows** compiles in release.yml (windows-2022, MSVC, GLEW from vcpkg; first time
-  clean, no warnings, 2026-12-14); the CMake's WIN32 branch is eddy's.
+  clean, no warnings, 2026-12-14); the CMake's WIN32 branch is eddy's. The shipped DLLs
+  passed plugin-bench's Arena gate (`arena/gate.sh ridgeline v0.1.0`, expect file
+  `arena/expect/ridgeline.json`) on win-lab, 2026-12-14: 15 passed, 0 failed, 4 skipped,
+  in Arena 7.27.1 on Mesa llvmpipe with no sound device; a Windows GPU, Windows timing and
+  sound on Windows are still assumed.
 
 ## Would this hold on another rasteriser, at another raster?
 

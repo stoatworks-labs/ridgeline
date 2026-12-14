@@ -2,9 +2,9 @@
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. It has run once in **Resolume
-> Arena 7.29.0 on macOS**, never in Avenue. The Windows build compiles in the release
-> workflow (first time, clean); it has not yet been loaded into Arena on Windows (see
-> [Status](#status)).
+> Arena 7.29.0 on macOS**, never in Avenue. On Windows, in Arena 7.27.1 on software
+> rendering (the fleet's gate, on the release's own x64 DLLs), both plugins load, register
+> and render, every control as declared (see [Status](#status)).
 > Everything below is measured by an offline harness, `rjtest`, that drives the real
 > plugin class through the same `ProcessOpenGL` a host calls, in a headless GL context on
 > a synthetic clock, fed synthesised sound through earshot's `feed()` (no audio device is
@@ -29,6 +29,38 @@ read a scan line of the clip as its signal.
 <sub>SW Ridgeline at its defaults, 8 s into the harness's synthetic music (112 BPM: kick,
 snare, hats, a bass line and chords, made in code). Rendered by the plugin's offline
 harness (`rjtest`), not captured from Resolume.</sub>
+
+<!-- downloads:start -->
+
+## Download
+
+**[v0.1.0](https://github.com/stoatworks-labs/ridgeline/releases/tag/v0.1.0)** — prebuilt for macOS and Windows. Pick your platform:
+
+<details>
+<summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`ridgeline-0.1.0-macos-universal.dmg`](https://github.com/stoatworks-labs/ridgeline/releases/download/v0.1.0/ridgeline-0.1.0-macos-universal.dmg) | 1.2 MB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`ridgeline-macos-universal.zip`](https://github.com/stoatworks-labs/ridgeline/releases/latest/download/ridgeline-macos-universal.zip) | 1.1 MB |
+
+</details>
+
+<details>
+<summary><b>Windows</b> — x64</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| x64 · .exe installer | [`ridgeline-0.1.0-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/ridgeline/releases/download/v0.1.0/ridgeline-0.1.0-windows-x86_64-setup.exe) | 380 KB |
+| x64 · .zip archive | [`ridgeline-windows-x86_64.zip`](https://github.com/stoatworks-labs/ridgeline/releases/latest/download/ridgeline-windows-x86_64.zip) | 510 KB |
+
+</details>
+
+All builds, checksums and release notes: [github.com/stoatworks-labs/ridgeline/releases](https://github.com/stoatworks-labs/ridgeline/releases).
+
+macOS builds are signed and notarised and open normally. The Windows builds are unsigned, so SmartScreen warns once.
+
+<!-- downloads:end -->
 
 ## The one idea
 
@@ -179,9 +211,9 @@ error: if the terrain lies flat, check System Settings → Privacy & Security �
 ## Status
 
 **v0.1.0, 2026-12-13, and honestly early.** Run once in Resolume Arena 7.29.0 on macOS
-(below); never loaded in Avenue, never fed a live device or a camera. Windows compiles in
-the release workflow (windows-2022, MSVC, GLEW from vcpkg; first time, clean) but has not
-yet been run in Arena. A host-shaped loader (oxbow) reads both
+(below); never loaded in Avenue, never fed a live device or a camera. On Windows, the
+release's own x64 DLLs pass the fleet's Arena gate in Arena 7.27.1 with software rendering
+(below); nothing was timed on Windows, and no sound reached it. A host-shaped loader (oxbow) reads both
 plugins' names, ids and types from the universal bundles and renders through them, with
 `RIDGELINE_NO_DEVICES=1`. Everything below was measured on macOS (Apple Silicon,
 Metal-backed OpenGL 4.1) at 640x360 and 320x180, on the GPU and again on Apple's software
@@ -207,6 +239,25 @@ renderer; the derivations and every number are in [AGENTS.md](AGENTS.md).
 | `tools/mutate.sh` | 24 one-character mutants, all caught |
 | `tools/sweep.py` | 26 + 30 parameters, all live |
 | `--bench` | the defaults: 1.21 / 1.63 / 2.02 ms a frame at 720p / 1080p / 4K (the Over 1.68 / 1.67 / 2.32); 256 ridges at Detail 512: 1.57 ms at 1080p, 3.75 at 4K; the worst row, Line Width 6 at 4K, 5.07 ms |
+
+### In Resolume Arena 7.27.1, on Windows (2026-12-14)
+
+The v0.1.0 release's own x64 DLLs (`ridgeline-windows-x86_64.zip`, built by release.yml on
+windows-2022 with MSVC), through the fleet's Arena gate (plugin-bench's arenaprobe, on a
+Windows VM with Mesa llvmpipe software rendering and no sound device, 320x240 grabs): 15
+checks passed, none failed, four skipped. Both plugins load and register as RJ01 source
+and RJ02 effect; all 34 and 39 controls (Arena's count, with its Audio routing and, on the
+Over, Opacity) arrive with the declared name, order, type, range and default; both render.
+With no sound the source is a flat terrain and the Over draws the still clip's row, so
+every picture control was judged on the frozen terrain (Freeze on, Fly Sway 0, Grain 0):
+13 of the source's and 20 of the Over's move the picture; Hue (both) and Scan Row (the
+Over) read inconclusive against it, not dead. Skipped: the controls that shape the sound
+(12 on the source, 9 on the Over: the gate has no sound), and Rescan Inputs, Slice and
+Slice Sync (an event, and two controls that act only on ridges taken after a change, which
+a frozen picture never takes; Arena on macOS measured both, below). Arena's log stays
+clean and Arena survives the run. Nothing on a Windows GPU, and nothing was timed. The
+first run of the gate lost Arena's REST connection under a heavily loaded VM host; the
+second, unchanged, passed.
 
 ### In Resolume Arena 7.29.0, on macOS (2026-12-13)
 
