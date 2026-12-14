@@ -2,7 +2,9 @@
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. It has run once in **Resolume
-> Arena 7.29.0 on macOS**, never in Avenue, and never been built on Windows (see [Status](#status)).
+> Arena 7.29.0 on macOS**, never in Avenue. The Windows build compiles in the release
+> workflow (first time, clean); it has not yet been loaded into Arena on Windows (see
+> [Status](#status)).
 > Everything below is measured by an offline harness, `rjtest`, that drives the real
 > plugin class through the same `ProcessOpenGL` a host calls, in a headless GL context on
 > a synthetic clock, fed synthesised sound through earshot's `feed()` (no audio device is
@@ -177,8 +179,9 @@ error: if the terrain lies flat, check System Settings â†’ Privacy & Security â†
 ## Status
 
 **v0.1.0, 2026-12-13, and honestly early.** Run once in Resolume Arena 7.29.0 on macOS
-(below); never loaded in Avenue, never built on Windows (the workflows are eddy's and have never run: the repo has no
-remote), never fed a live device or a camera. A host-shaped loader (oxbow) reads both
+(below); never loaded in Avenue, never fed a live device or a camera. Windows compiles in
+the release workflow (windows-2022, MSVC, GLEW from vcpkg; first time, clean) but has not
+yet been run in Arena. A host-shaped loader (oxbow) reads both
 plugins' names, ids and types from the universal bundles and renders through them, with
 `RIDGELINE_NO_DEVICES=1`. Everything below was measured on macOS (Apple Silicon,
 Metal-backed OpenGL 4.1) at 640x360 and 320x180, on the GPU and again on Apple's software
@@ -210,7 +213,8 @@ renderer; the derivations and every number are in [AGENTS.md](AGENTS.md).
 Both plugins from commit `85298db` (universal bundles, signed ad hoc), driven over Arena's
 REST API in a new composition of their own, read off the composition monitor at 1920x1080:
 
-- **Registration:** SW Ridgeline shows its 32 controls and SW Ridge Over its 36, plus
+- **Registration:** SW Ridgeline shows its 32 controls and SW Ridge Over its 36 (33 and 37
+  in the release, which adds the User guide button), plus
   Arena's own (Audio; the Over's Opacity), every default the harness's. Arena's log has no
   warning or error from either.
 - **Silence:** with nothing playing, the source draws the flat terrain, the same as the

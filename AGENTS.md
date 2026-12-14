@@ -296,7 +296,8 @@ GPU's clock ramps, and a frame this cheap is mostly fixed overhead.
   the microphone permission are rubens' code, untested in this repo.
 - Arena's clock: observed once in Arena 7.29.0 on macOS. Slice and Slice Sync bands were
   exact at 0.05 s, 0.1 s, 1/4 and 1 Beat at 120 BPM and 1/4 Beat at 60 BPM (README, Status).
-- Windows: never built.
+- **Windows** compiles in release.yml (windows-2022, MSVC, GLEW from vcpkg; first time
+  clean, no warnings, 2026-12-14); the CMake's WIN32 branch is eddy's.
 
 ## Would this hold on another rasteriser, at another raster?
 

@@ -3,8 +3,8 @@
 Ridgeline is built on other people's work. This file lists what that work is, who did
 it, and what it is doing here.
 
-It is a hand copy until ridgeline is registered with `stoatworks-backend`, whose master
-lists and `scripts/sync-attributions.py` then own it.
+It is generated — the master lists live in the `stoatworks-backend` repo and are
+pushed out by `scripts/sync-attributions.py`. Edit it there, not here.
 
 ## Code we derived from other people's work
 
@@ -72,7 +72,7 @@ source/GLState.h is vectrix's, which lifted it from resolume-scopes' Scopes.cpp:
 Licence: MIT  
 Copyright: Stoatworks Labs
 
-.github/workflows/ci.yml and release.yml are eddy's (mirrorball's and haze's before it): universal bundles and Windows DLLs, ATTRIBUTIONS.md in each zip. They have never run: the repo has no remote.
+.github/workflows/ci.yml and release.yml are eddy's (mirrorball's and haze's before it): universal bundles and Windows DLLs, ATTRIBUTIONS.md in each zip, the Windows installer per user into Resolume's Extra Effects. Adapted.
 
 ## Third-party code this project uses
 
@@ -84,7 +84,7 @@ Libraries, SDKs and frameworks the project is built on or bundles.
 Licence: BSD-3-Clause  
 Copyright: FreeFrame
 
-Vendored as a git submodule at external/ffgl, pinned at b1afaf9.
+Vendored as a git submodule at external/ffgl (third_party/ffgl in oxbow).
 
 The plugin ABI itself. An FFGL effect or source is defined by this SDK's headers — there is no other way to be loadable by Resolume Arena and Avenue.
 
@@ -114,15 +114,21 @@ Part of the upstream SDK tree rather than something these plugins call directly 
 Licence: Public Domain (Unlicense) or MIT-0, at your choice  
 Copyright: David Reid
 
-Arrives inside the vendored earshot snapshot, unmodified. Not vendored separately.
+Arrives inside the vendored earshot snapshot, at external/earshot/third_party/miniaudio/miniaudio.h, unmodified. Not vendored separately.
 
 earshot's capture backend: it lists the capture devices and runs the audio callback, on CoreAudio and WASAPI. The plugin never calls miniaudio itself; it arrives only with earshot.
 
-## Work we checked ourselves against
+## Data this project ships
 
-No code was taken from these — but they were how we knew we had it right, and that is worth saying out loud.
+Measurements made by other people and carried inside the product. Each is credited the way its publisher asks, and where a licence requires its attribution to travel with the data, that text is reproduced here.
 
-None cited. The Hann window's lobe and the parabola's bias, which `--tone`'s bounds rest on, are derived in AGENTS.md from the window's own formula and computed in the harness, not taken from a reference.
+### Shop74/NoHopeJustFear_44.mov, from Resolume Arena 7's demo media — Shop74, as bundled with Resolume Arena
+
+<https://resolume.com>  
+Licence: Demo media shipped with Resolume Arena; used here only to show the effect on real footage  
+Copyright: Its authors
+
+1.5 s of it, from 1 s in, extracted with ffmpeg as 30 frames at 20 fps and 256x144 into docs/clips/NoHopeJustFear_44/, is the moving clip under SW Ridge Over in the README's looks (tools/looks.sh): the Over draws a clip's row over time, so it needs the clip moving, not a still.
 
 ## Inspirations
 
@@ -130,14 +136,15 @@ What this set out to be. No code, assets or binaries from any of these were used
 
 ### The waterfall plot
 
-The stacked-ridge "waterfall" (or "ridgeline") plot of a spectrum over time, a general scientific plotting style from spectrum analysers and seismograms. Built from the idea; nothing is copied from any software, visualiser or artwork, and no preset imitates one.
+The stacked-ridge "waterfall" (or "ridgeline") plot of a spectrum over time, from spectrum analysers and seismograms. Built from the idea; nothing is copied from any software, visualiser or artwork, and no preset imitates one.
 
 ## Standards and published specifications
 
 What the implementation is measured against.
 
-- **ITU-R BT.709** — the luma weights (0.2126, 0.7152, 0.0722) the Over's scan stores with each row (kScanFragment in source/Shaders.cpp), the ridge's height under Signal Clip Row.
+- **ITU-R BT.709** — The luma weights (0.2126, 0.7152, 0.0722) the Over's scan stores with each row (kScanFragment in source/Shaders.cpp), the ridge's height under Signal Clip Row.
 - **The decibel re full scale (dBFS)** — Gain, Floor and the ridge's height: a full-scale sine reads 0 dBFS, 10 log10 of the power.
+- **The Hann window** — The plugin's own analysis: a 4096-sample Hann window every 512 samples, zero-padded to 8192; the lobe and the parabola's bias that rjtest --tone's bounds rest on are derived in AGENTS.md from the window's own formula.
 
 ## Getting this wrong
 
